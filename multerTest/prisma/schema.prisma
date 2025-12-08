@@ -1,0 +1,24 @@
+// prisma/schema.prisma
+
+// ⚙️ DB 연결 정보 (예: PostgreSQL)
+// 실제로 사용할 DB에 맞게 provider / url 수정 필요
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ⚙️ Prisma Client 생성 설정
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 👤 User 모델 정의
+model User {
+  id          Int     @id @default(autoincrement()) // Primary Key, 자동 증가
+  name        String // 이름 (필수)
+  phoneNumber Int // 전화번호 (필수, 숫자형) - 실무에서는 String 권장
+  image       String? // 프로필 이미지 경로 (옵셔널)
+
+  createdAt DateTime @default(now()) // 생성 시각
+  updatedAt DateTime @updatedAt // 수정 시각
+}

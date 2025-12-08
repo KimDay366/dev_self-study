@@ -54,8 +54,8 @@ const router = express.Router();
  */
 router.get("/", (req, res) => {
   res.status(200).json([
-    { id: "p-1", name: "코튼 실", price: 3500, stock: 100 },
-    { id: "p-2", name: "울 실", price: 4900, stock: 50 },
+    { id: "p-1", name: "양말", price: 3500, stock: 100 },
+    { id: "p-2", name: "목도리", price: 4900, stock: 50 },
   ]);
 });
 
@@ -179,11 +179,11 @@ router.delete("/:id", (req, res) => {
  *       type: object
  *       properties:
  *         id:
- *           type: string
- *           example: "p-123"
+ *           type: number
+ *           example: "123"
  *         name:
  *           type: string
- *           example: "코튼 실"
+ *           example: "양말"
  *         price:
  *           type: number
  *           example: 3500
@@ -196,7 +196,7 @@ router.delete("/:id", (req, res) => {
  *       properties:
  *         name:
  *           type: string
- *           example: "울 실"
+ *           example: "솜이불"
  *         price:
  *           type: number
  *           example: 4900
